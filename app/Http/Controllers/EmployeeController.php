@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Employee;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
 
@@ -9,7 +10,9 @@ class EmployeeController extends Controller
 {
     public function index(): View
     {
-        return view('employees.index');
+        $employees = Employee::all();
+
+        return view('employees.index', ['employees' => $employees]);
     }
 
     public function create(): void
