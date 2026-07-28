@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class EmployeeController extends Controller
@@ -20,9 +21,16 @@ class EmployeeController extends Controller
         return view('employees.create');
     }
 
-    public function store(Request $request): void
+    public function store(Request $request): RedirectResponse
     {
-        //
+        Employee::create([
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'department' => $request->department,
+            'salary' => $request->salary,
+        ]);
+
+        return redirect()->route('employees.index');
     }
 
     public function edit(int $id): void
