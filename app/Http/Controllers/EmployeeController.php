@@ -15,9 +15,9 @@ class EmployeeController extends Controller
         return view('employees.index', ['employees' => $employees]);
     }
 
-    public function create(): void
+    public function create(): View
     {
-        //
+        return view('employees.create');
     }
 
     public function store(Request $request): void
