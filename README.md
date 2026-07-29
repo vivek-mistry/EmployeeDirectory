@@ -18,26 +18,33 @@ A simple Laravel application for managing an employee directory — list, create
 
 ## Installation
 
-1. Clone the repository and install PHP dependencies:
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/vivek-mistry/EmployeeDirectory.git
+   cd EmployeeDirectory
+   ```
+
+2. Install PHP dependencies:
 
    ```bash
    composer install
    ```
 
-2. Install JavaScript dependencies:
+3. Install JavaScript dependencies:
 
    ```bash
    npm install
    ```
 
-3. Copy the environment file and generate an application key:
+4. Copy the environment file and generate an application key:
 
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
 
-4. Create a MySQL database and update the following variables in `.env` to match your local setup:
+5. Create a MySQL database and update the following variables in `.env` to match your local setup:
 
    ```
    DB_CONNECTION=mysql
@@ -48,7 +55,7 @@ A simple Laravel application for managing an employee directory — list, create
    DB_PASSWORD=
    ```
 
-5. Run the database migrations:
+6. Run the database migrations:
 
    ```bash
    php artisan migrate
