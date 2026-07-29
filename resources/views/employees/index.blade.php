@@ -20,6 +20,7 @@
                             <th class="px-6 py-3">Last Name</th>
                             <th class="px-6 py-3">Department</th>
                             <th class="px-6 py-3">Salary</th>
+                            <th class="px-6 py-3">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200">
@@ -29,10 +30,15 @@
                                 <td class="px-6 py-3">{{ $employee->last_name }}</td>
                                 <td class="px-6 py-3">{{ $employee->department }}</td>
                                 <td class="px-6 py-3">${{ number_format($employee->salary, 2) }}</td>
+                                <td class="px-6 py-3">
+                                    <a href="{{ route('employees.edit', $employee->id) }}" class="text-sm text-gray-600 hover:text-gray-900">
+                                        Edit
+                                    </a>
+                                </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-6 py-6 text-center text-gray-500">
+                                <td colspan="5" class="px-6 py-6 text-center text-gray-500">
                                     No employees found.
                                 </td>
                             </tr>

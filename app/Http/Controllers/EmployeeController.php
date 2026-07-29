@@ -34,9 +34,11 @@ class EmployeeController extends Controller
         return redirect()->route('employees.index');
     }
 
-    public function edit(int $id): void
+    public function edit(int $id): View
     {
-        //
+        $employee = Employee::findOrFail($id);
+
+        return view('employees.edit', ['employee' => $employee]);
     }
 
     public function update(Request $request, int $id): void
