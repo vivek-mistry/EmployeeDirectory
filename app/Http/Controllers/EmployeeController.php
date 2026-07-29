@@ -54,8 +54,12 @@ class EmployeeController extends Controller
         return redirect()->route('employees.index');
     }
 
-    public function delete(int $id): void
+    public function delete(int $id): RedirectResponse
     {
-        //
+        $employee = Employee::findOrFail($id);
+
+        $employee->delete();
+
+        return redirect()->route('employees.index');
     }
 }

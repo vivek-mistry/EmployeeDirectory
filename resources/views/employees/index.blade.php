@@ -31,9 +31,18 @@
                                 <td class="px-6 py-3">{{ $employee->department }}</td>
                                 <td class="px-6 py-3">${{ number_format($employee->salary, 2) }}</td>
                                 <td class="px-6 py-3">
-                                    <a href="{{ route('employees.edit', $employee->id) }}" class="text-sm text-gray-600 hover:text-gray-900">
-                                        Edit
-                                    </a>
+                                    <div class="flex items-center gap-3">
+                                        <a href="{{ route('employees.edit', $employee->id) }}" class="text-sm text-gray-600 hover:text-gray-900">
+                                            Edit
+                                        </a>
+                                        <form method="POST" action="{{ route('employees.delete', $employee->id) }}" onsubmit="return confirm('Delete this employee?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-sm text-red-600 hover:text-red-800">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
