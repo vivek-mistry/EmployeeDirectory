@@ -6,7 +6,6 @@ use App\Http\Requests\EmployeeStoreRequest;
 use App\Models\Employee;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 
 class EmployeeController extends Controller
 {
@@ -41,9 +40,18 @@ class EmployeeController extends Controller
         return view('employees.edit', ['employee' => $employee]);
     }
 
-    public function update(Request $request, int $id): void
+    public function update(EmployeeStoreRequest $request, int $id): RedirectResponse
     {
-        //
+        $employee = Employee::findOrFail($id);
+
+        $employee->update([
+            'first_name' => $request->first_name,
+            'last_name' => $request->last_name,
+            'department' => $request->department,
+            'salary' => $request->salary,
+        ]);
+
+        return redirect()->route('employees.index');
     }
 
     public function delete(int $id): void
