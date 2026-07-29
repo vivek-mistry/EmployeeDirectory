@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\EmployeeStoreRequest;
 use App\Models\Employee;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -21,7 +22,7 @@ class EmployeeController extends Controller
         return view('employees.create');
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(EmployeeStoreRequest $request): RedirectResponse
     {
         Employee::create([
             'first_name' => $request->first_name,
