@@ -14,7 +14,7 @@ A simple Laravel application for managing an employee directory — list, create
 - PHP ^8.3
 - Composer
 - Node.js & npm
-- SQLite (used by default; see `.env` to switch databases)
+- MySQL
 
 ## Installation
 
@@ -37,10 +37,15 @@ A simple Laravel application for managing an employee directory — list, create
    php artisan key:generate
    ```
 
-4. Create the SQLite database file (the app is configured to use SQLite by default):
+4. Create a MySQL database and update the following variables in `.env` to match your local setup:
 
-   ```bash
-   touch database/database.sqlite
+   ```
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=employee_directory
+   DB_USERNAME=root
+   DB_PASSWORD=
    ```
 
 5. Run the database migrations:
